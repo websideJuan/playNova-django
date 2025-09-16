@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayNova - Tienda de juegos online</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <div class="logo_container">
+            <img src="{% static 'img/header.png' %}" alt="PlayNova">
+            <span>PlayNova</span>   
+        </div>
+        <nav>
+            <a href="{% url 'registro' %}">Registrate</a>
+            <a href="{% url 'login' %}">Iniciar Sesión</a>
+            <a href="{% url 'recuperarContrasena' %}">¿Olvidaste tu contraseña?</a>
+            <a href="{% url 'modPerfil' %}">Modificar perfil</a>
+
+            {% if usuario_nombre %}
+                <span> Bienvenido {{ usuario_nombre }}</span>
+                <a href="{% url 'cerrar_sesion' %}">Cerrar sesión</a>
+            {% else %}
+                <a href="{% url 'login' %}">Iniciar sesión</a>
+            {% endif %}
+        </nav>
+        
+    </header>
+
+              
+    <div class="banner">
+        <img class="banner-img" id="imageCarrusel" src="{% static 'img/logo.png' %}" alt="PlayNova">
+        <p class="banner-text">Donde cada juego es un mundo nuevo</p>
+    </div>
+
+    <h2>Categorías</h2>
+
+    <div class="categorías">
+        <div class="categoría" onclick="location.href='categoria1'">
+            <img src="{% static 'img/accion.png' %}" alt="Acción">
+            <h3>ACCIÓN</h3>        
+        </div>
+        <div class="categoría" onclick="location.href='categoria2'">
+            <img src="{% static 'img/aventura.png' %}" alt="Aventura">            
+            <h3>AVENTURA</h3>
+        </div>
+        <div class="categoría" onclick="location.href='categoria3'">
+            <img src="{% static 'img/moba.png' %}" alt="Moba">            
+            <h3>MOBA</h3>
+        </div>
+        <div class="categoría" onclick="location.href='categoria4'">
+            <img src="{% static 'img/terror.png' %}" alt="Terror">            
+            <h3>TERROR</h3>
+        </div>
+        <div class="categoría" onclick="location.href='categoria5'">
+            <img src="{% static 'img/coop.png' %}" alt="Cooperativo">
+            <h3>COOP</h3>
+        </div>
+    </div>
+</div>
+
+<!--Test para probar github como en colaboracion-->
+
+    <footer>
+        <p>&copy; 2025 PlayNova. Todos los derechos reservados.</p>
+    </footer> 
+
+
+    <script src="{% static 'js/main.js' %}"></script>
+    
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooperativo - PlayNova</title>
+    <link rel="stylesheet" href="{% static 'css/categorias.css' %}">
+</head>
+<body>
+
+    <header>
+        <div class="logo_container">
+            <img src="{% static 'img/header.png' %}" alt="PlayNova">
+            <span>PlayNova</span>   
+        </div>
+        <nav>
+            <a href="{% url 'registro' %}">Registrate</a>
+            <a href="{% url 'login' %}">Iniciar Sesión</a>
+            <a href="{% url 'recuperarContrasena' %}">¿Olvidaste tu contraseña?</a>
+            <a href="{% url 'modPerfil' %}">Modificar perfil</a>
+        </nav>
+    </header>
+
+    <nav class="breadcrumb">
+        <a href="{% url 'index' %}">Inicio</a> &gt; <span>Cooperativo</span>
+    </nav>
+
+    <main>
+        <h2>Juegos Cooperativos</h2>
+        <div class="game-container">
+            <!-- Juego 1 -->
+            <div class="game-card">
+                <img src="{% static 'img/ittakes2.png' %}" alt="It Takes Two">
+                <h3>It Takes Two</h3>
+                <p>Embárcate en la aventura más alocada de tu vida en It Takes Two, un juego de plataformas cooperativo que es una mezcla de géneros.</p>
+                <span class="price">$29.990</span>
+            </div>
+            <!-- Juego 2 -->
+            <div class="game-card">
+                <img src="{% static 'img/lethalcom.png' %}" alt="Lethal Company">
+                <h3>Lethal Company</h3>
+                <p>Eres un trabajador contratado por la Compañía. Tu trabajo es recolectar chatarra de lunas abandonadas e industrializadas para cumplir con la cuota.</p>
+                <span class="price">$9.990</span>
+            </div>
+        </div>
+        <p class="text-center mt-3">
+            <a href="{% url 'index' %}">Volver al inicio</a>
+        </p>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 PlayNova. Todos los derechos reservados.</p>
+    </footer>  
+    
+</body>
+</html>
